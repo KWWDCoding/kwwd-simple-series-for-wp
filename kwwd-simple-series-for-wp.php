@@ -3,7 +3,7 @@
  * Plugin Name: Simple Series by KWWD
  * Plugin URI: https://kwwdcoding.github.io/kwwd-simple-series.html
  * Description: Create and manage series which allows you to collate posts and pages together to enable users to view all related posts
- * Version: 2.0.11
+ * Version: 2.0.12
  * Author:      KWWD
  * Author URI: https://www.kwwd.co.uk
  * License:     GPL3
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('KWWD_Series_VERSION', '2.0.11');
+define('KWWD_Series_VERSION', '2.0.12');
 /**************************************************************
  * UPDATE CHECKER (GITHUB Method)
  *************************************************************/
