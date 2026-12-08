@@ -3,7 +3,7 @@
  * Plugin Name: Simple Series by KWWD
  * Plugin URI: https://kwwdcoding.github.io/kwwd-simple-series.html
  * Description: Create and manage series which allows you to collate posts and pages together to enable users to view all related posts
- * Version: 2.0.13
+ * Version: 2.0.14
  * Author:      KWWD
  * Author URI: https://www.kwwd.co.uk
  * License:     GPL3
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('KWWD_Series_VERSION', '2.0.13');
+define('KWWD_Series_VERSION', '2.0.14');
 /**************************************************************
  * UPDATE CHECKER (GITHUB Method)
  *************************************************************/
@@ -28,10 +28,11 @@ require_once plugin_dir_path(__FILE__) . 'includes/plugin-update-checker/plugin-
 use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 $myUpdateChecker = PucFactory::buildUpdateChecker(
-    'https://github.com/KWWDCoding/kwwd-simple-series-for-wp/',
-    __FILE__,
-    'kwwd-simple-series-for-wp'
+	'https://www.kwwdcoding.com/WP-Plugins/Updates/kwwd-simple-series-details.json',
+	__FILE__, //Full path to the main plugin file or functions.php.
+	'kwwd-simple-series-for-wp'
 );
+
 // Since you're using GitHub's "Releases" feature to host the ZIPs:
 $myUpdateChecker->getVcsApi()->enableReleaseAssets();
 
