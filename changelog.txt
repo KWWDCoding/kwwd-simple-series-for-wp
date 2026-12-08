@@ -1,7 +1,19 @@
 CHANGELOG
 =========
 
-v2.0.11 (latest)
+v2.0.15 (latest)
+----------------
+- Minor bug fixes related to Plugin Update Checker
+
+v2.0.14
+----------------
+- Minor bug fixes related to Plugin Update Checker
+
+v2.0.13
+----------------
+- Updated Plugin Update Checker to the latest version
+
+v2.0.11
 ----------------
 Added: Optional removal of series images on uninstall
 - New "Also delete series images" checkbox in Settings > General Settings (only available when "Remove all plugin data when the plugin is deleted" is enabled) - off by default

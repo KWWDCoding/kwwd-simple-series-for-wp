@@ -3,7 +3,7 @@
  * Plugin Name: Simple Series by KWWD
  * Plugin URI: https://kwwdcoding.github.io/kwwd-simple-series.html
  * Description: Create and manage series which allows you to collate posts and pages together to enable users to view all related posts
- * Version: 2.0.14
+ * Version: 2.0.15
  * Author:      KWWD
  * Author URI: https://www.kwwd.co.uk
  * License:     GPL3
@@ -17,36 +17,40 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('KWWD_Series_VERSION', '2.0.14');
+define('KWWD_Series_VERSION', '2.0.15');
 /**************************************************************
  * UPDATE CHECKER (GITHUB Method)
  *************************************************************/
-// Use the RAW content URL from GitHub
-$githubAssets = 'https://raw.githubusercontent.com/KWWDCoding/kwwd-simple-series-for-wp/main/assets/';
-
 require_once plugin_dir_path(__FILE__) . 'includes/plugin-update-checker/plugin-update-checker.php';
 use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 $myUpdateChecker = PucFactory::buildUpdateChecker(
-	'https://www.kwwdcoding.com/WP-Plugins/Updates/kwwd-simple-series-details.json',
-	__FILE__, //Full path to the main plugin file or functions.php.
+	'https://github.com/KWWDCoding/kwwd-simple-series-for-wp/',
+	__FILE__,
 	'kwwd-simple-series-for-wp'
 );
 
-// Since you're using GitHub's "Releases" feature to host the ZIPs:
+//Set the branch that contains the stable release.
+$myUpdateChecker->setBranch('main');
+
 $myUpdateChecker->getVcsApi()->enableReleaseAssets();
 
 /** PLUGIN ICONS ***/
-$myUpdateChecker->addResultFilter(function($info) use ($githubAssets) {
+$myUpdateChecker->addResultFilter(function($info) {
     if ($info) {
+        $githubAssets = 'https://raw.githubusercontent.com/KWWDCoding/kwwd-simple-series-for-wp/main/assets/img/';
+
         $info->icons = array(
             '1x'      => $githubAssets . 'icon-128x128.png',
-            '2x'      => $githubAssets . 'icon-256x256.png', // Optional
+            '2x'      => $githubAssets . 'icon-256x256.png',
             'default' => $githubAssets . 'icon-128x128.png',
         );
     }
     return $info;
 });
+
+//Optional: If you're using a private repository, specify the access token like this:
+//$myUpdateChecker->setAuthentication('your-token-here');
 /***************** END PLUGIN UPDATE **************************/
 
 
